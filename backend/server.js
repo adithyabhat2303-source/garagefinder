@@ -1,8 +1,9 @@
+
 require('dotenv').config();
 
 const express = require('express');
 const cors = require('cors');
-const db = require('./database');
+const { sql, initializeDatabase } = require('./database');
 
 const app = express();
 
@@ -199,8 +200,8 @@ app.post('/api/garage-contact', async (req, res) => {
   }
 });
 
-// Register a mechanic
-app.post('/api/register-mechanic', (req, res) => {
+// Register a mechanic in Neon
+app.post('/api/register-mechanic', async (req, res) => {
   try {
     const {
       mechanicName,
@@ -242,7 +243,7 @@ app.post('/api/register-mechanic', (req, res) => {
       });
     }
 
-    const statement = db.prepare(`
+    const result = await sql`
       INSERT INTO mechanics (
         mechanicName,
         garageName,
@@ -253,23 +254,22 @@ app.post('/api/register-mechanic', (req, res) => {
         services,
         vehicleTypes
       )
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-    `);
-
-    const result = statement.run(
-      mechanicName.trim(),
-      garageName?.trim() || '',
-      phone.trim(),
-      address.trim(),
-      latitude,
-      longitude,
-      services?.trim() || '',
-      JSON.stringify(selectedVehicles)
-    );
+      VALUES (
+        ${mechanicName.trim()},
+        ${garageName?.trim() || ''},
+        ${phone.trim()},
+        ${address.trim()},
+        ${latitude},
+        ${longitude},
+        ${services?.trim() || ''},
+        ${JSON.stringify(selectedVehicles)}
+      )
+      RETURNING id
+    `;
 
     res.status(201).json({
       message: 'Mechanic registered successfully!',
-      mechanicId: result.lastInsertRowid
+      mechanicId: result[0].id
     });
   } catch (error) {
     console.error('Registration error:', error);
@@ -280,8 +280,8 @@ app.post('/api/register-mechanic', (req, res) => {
   }
 });
 
-// Search registered mechanics
-app.post('/api/registered-mechanics', (req, res) => {
+// Search registered mechanics from Neon
+app.post('/api/registered-mechanics', async (req, res) => {
   try {
     const { latitude, longitude, vehicleType } = req.body;
     const radiusKm = getRadius(req.body.radiusKm);
@@ -292,9 +292,20 @@ app.post('/api/registered-mechanics', (req, res) => {
       });
     }
 
-    const allMechanics = db.prepare(
-      'SELECT * FROM mechanics'
-    ).all();
+   const allMechanics = await sql`
+  SELECT
+    id,
+    mechanicname AS "mechanicName",
+    garagename AS "garageName",
+    phone,
+    address,
+    latitude,
+    longitude,
+    services,
+    createdat AS "createdAt",
+    vehicletypes AS "vehicleTypes"
+  FROM mechanics
+`;
 
     const nearbyMechanics = allMechanics
       .map(mechanic => {
@@ -334,6 +345,14 @@ app.post('/api/registered-mechanics', (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`GarageFinder backend running on port ${PORT}`);
-});
+// Start only after database initialization
+initializeDatabase()
+  .then(() => {
+    app.listen(PORT, () => {
+      console.log(`GarageFinder backend running on port ${PORT}`);
+    });
+  })
+  .catch(error => {
+    console.error('Database initialization failed:', error);
+    process.exit(1);
+  });

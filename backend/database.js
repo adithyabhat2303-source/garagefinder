@@ -1,22 +1,29 @@
-const Database = require('better-sqlite3');
 
-const db = new Database('garagefinder.db');
+const { neon } = require('@neondatabase/serverless');
 
-// Create a table for registered mechanics
-db.prepare(`
-  CREATE TABLE IF NOT EXISTS mechanics (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    mechanicName TEXT NOT NULL,
-    garageName TEXT NOT NULL,
-    phone TEXT NOT NULL,
-    address TEXT NOT NULL,
-    latitude REAL NOT NULL,
-    longitude REAL NOT NULL,
-    services TEXT,
-    createdAt DATETIME DEFAULT CURRENT_TIMESTAMP
-  )
-`).run();
+if (!process.env.DATABASE_URL) {
+  throw new Error('DATABASE_URL is not configured.');
+}
 
-console.log('GarageFinder database is ready!');
+const sql = neon(process.env.DATABASE_URL);
 
-module.exports = db;
+async function initializeDatabase() {
+  await sql`
+    CREATE TABLE IF NOT EXISTS mechanics (
+      id BIGSERIAL PRIMARY KEY,
+      mechanicName TEXT NOT NULL,
+      garageName TEXT NOT NULL,
+      phone TEXT NOT NULL,
+      address TEXT NOT NULL,
+      latitude DOUBLE PRECISION NOT NULL,
+      longitude DOUBLE PRECISION NOT NULL,
+      services TEXT,
+      createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+      vehicleTypes TEXT DEFAULT ''
+    )
+  `;
+
+  console.log('GarageFinder PostgreSQL database is ready!');
+}
+
+module.exports = { sql, initializeDatabase };
