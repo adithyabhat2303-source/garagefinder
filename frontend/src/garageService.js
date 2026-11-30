@@ -1,4 +1,4 @@
-const API_URL = 'http://localhost:5000/api';
+const API_URL = 'https://garagefinder-ar9a.onrender.com/api';
 
 function getDistance(lat1, lon1, lat2, lon2) {
   const R = 6371;
