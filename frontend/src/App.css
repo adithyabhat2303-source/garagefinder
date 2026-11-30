@@ -1,0 +1,816 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f7f9fd;
+  color: #101b35;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.navbar {
+  height: 85px;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8%;
+  box-shadow: 0 3px 20px rgba(0,0,0,0.04);
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 800;
+  color: #101b35;
+}
+
+.logo span {
+  color: #1877f2;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #536078;
+}
+
+.nav-links a:hover {
+  color: #1877f2;
+}
+
+.login-btn {
+  background: #1769e8;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.hero {
+  min-height: 570px;
+  background: linear-gradient(120deg, #09162e, #102b54 65%, #174a83);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 75px 10%;
+  overflow: hidden;
+  color: white;
+}
+
+.hero-content {
+  max-width: 560px;
+  z-index: 2;
+}
+
+.tag {
+  color: #69aaff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 5vw, 64px);
+  line-height: 1.12;
+  margin: 25px 0;
+  font-weight: 800;
+}
+
+.hero h1 span {
+  color: #43a5ff;
+}
+
+.hero-content > p {
+  color: #c4d1e5;
+  line-height: 1.8;
+  font-size: 16px;
+  max-width: 470px;
+  margin-bottom: 32px;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: #1877f2;
+  color: white;
+  padding: 17px 27px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.primary-btn:hover {
+  background: #3995ff;
+  transform: translateY(-3px);
+}
+
+.trust-text {
+  margin-top: 28px;
+  color: #9bb6d8;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+.hero-visual {
+  width: 43%;
+  min-height: 350px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.glow {
+  position: absolute;
+  width: 310px;
+  height: 310px;
+  background: #1877f2;
+  opacity: 0.22;
+  filter: blur(80px);
+  border-radius: 50%;
+}
+
+.car-icon {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(110px, 15vw, 190px);
+  filter: drop-shadow(0 15px 20px rgba(0,0,0,0.4));
+}
+
+.road-line {
+  position: absolute;
+  width: 120%;
+  height: 4px;
+  background: #5ba9ff;
+  opacity: 0.5;
+  transform: rotate(-12deg);
+  bottom: 65px;
+}
+
+.floating-card {
+  position: absolute;
+  z-index: 2;
+  bottom: 25px;
+  left: -20px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  background: white;
+  color: #101b35;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+}
+
+.location-icon {
+  font-size: 28px;
+}
+
+.floating-card strong {
+  font-size: 13px;
+}
+
+.floating-card p {
+  font-size: 11px;
+  color: #69758b;
+  margin-top: 5px;
+}
+
+.floating-tool {
+  position: absolute;
+  top: 35px;
+  right: 5px;
+  background: white;
+  color: #1769e8;
+  border-radius: 50%;
+  padding: 15px;
+  font-size: 25px;
+}
+
+.quick-features,
+.how-section {
+  padding: 85px 9%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading span {
+  color: #1877f2;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-size: 34px;
+  margin: 13px 0;
+}
+
+.section-heading p {
+  color: #7a8497;
+  font-size: 14px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.feature-card {
+  background: white;
+  padding: 32px;
+  border-radius: 16px;
+  border: 1px solid #e9edf5;
+  transition: 0.3s;
+}
+
+.feature-card:hover,
+.step-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(28, 75, 140, 0.1);
+}
+
+.feature-icon {
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  background: #eaf2ff;
+  border-radius: 15px;
+  font-size: 28px;
+}
+
+.feature-card h3 {
+  margin: 22px 0 12px;
+  font-size: 19px;
+}
+
+.feature-card p {
+  color: #788397;
+  line-height: 1.7;
+  font-size: 14px;
+  min-height: 70px;
+}
+
+.feature-card a {
+  display: inline-block;
+  margin-top: 20px;
+  color: #1877f2;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.how-section {
+  background: #edf4ff;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.step-card {
+  background: white;
+  text-align: center;
+  padding: 35px 25px;
+  border-radius: 15px;
+  position: relative;
+  transition: 0.3s;
+}
+
+.step-number {
+  color: #1877f2;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.step-icon {
+  font-size: 43px;
+  margin: 20px 0;
+}
+
+.step-card h3 {
+  margin-bottom: 12px;
+}
+
+.step-card p {
+  color: #7a8497;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.mechanic-section {
+  margin: 75px 9%;
+  padding: 55px;
+  background: linear-gradient(110deg, #102747, #1769c7);
+  color: white;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.mechanic-section h2 {
+  font-size: 30px;
+  margin: 15px 0;
+}
+
+.mechanic-section p {
+  color: #d2e2f7;
+  max-width: 480px;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.secondary-btn {
+  background: white;
+  color: #1769e8;
+  padding: 16px 22px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+footer {
+  background: #09162e;
+  color: white;
+  text-align: center;
+  padding: 45px 20px;
+}
+
+footer .logo {
+  color: white;
+}
+
+footer p {
+  color: #aabbd2;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+footer .copyright {
+  margin-top: 28px;
+  font-size: 12px;
+  color: #72839d;
+}
+
+@media (max-width: 850px) {
+  .navbar {
+    padding: 20px 5%;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .hero {
+    padding: 65px 7%;
+  }
+
+  .hero-visual {
+    width: 35%;
+  }
+
+  .feature-grid,
+  .steps-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    justify-content: center;
+  }
+
+  .login-btn {
+    display: none;
+  }
+
+  .nav-links {
+    font-size: 12px;
+  }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-content > p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-visual {
+    width: 100%;
+    min-height: 260px;
+  }
+
+  .floating-card {
+    left: 0;
+    bottom: 0;
+  }
+
+  .feature-grid,
+  .steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading h2 {
+    font-size: 27px;
+  }
+
+  .mechanic-section {
+    margin: 35px 5%;
+    padding: 35px 25px;
+    flex-direction: column;
+    text-align: center;
+  }
+}
+.map-section {
+  width: 90%;
+  max-width: 1100px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.map-section h3 {
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+/* Nearby Mechanics Section */
+
+.nearby-mechanics-section {
+  padding: 70px 8%;
+  background: #f5f7fa;
+}
+
+.mechanic-list {
+  max-width: 950px;
+  margin: 35px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mechanic-card {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.mechanic-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+}
+
+.mechanic-card-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.mechanic-number {
+  background: #e8efff;
+  color: #2456c5;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.mechanic-card h3 {
+  margin: 0 0 9px;
+  color: #202b3c;
+}
+
+.mechanic-card p {
+  margin: 6px 0;
+  color: #657184;
+  font-size: 14px;
+}
+
+.garage-source {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 5px 10px;
+  background: #eef2f7;
+  color: #46556b;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.mechanic-phone {
+  font-weight: 600;
+  color: #16834b !important;
+}
+
+.mechanic-actions {
+  flex-shrink: 0;
+}
+
+.contact-btn,
+.call-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 17px;
+  border: none;
+  border-radius: 8px;
+  background: #2456c5;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.contact-btn:hover,
+.call-btn:hover {
+  background: #17439e;
+}
+
+.contact-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.contact-error {
+  color: #d32f2f !important;
+}
+
+/* Mobile responsive layout */
+
+@media (max-width: 650px) {
+  .nearby-mechanics-section {
+    padding: 45px 5%;
+  }
+
+  .mechanic-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .mechanic-actions {
+    width: 100%;
+  }
+
+  .contact-btn,
+  .call-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+/* Mechanic Registration Form */
+
+.mechanic-registration-section {
+  padding: 70px 8%;
+  background: #ffffff;
+}
+
+.mechanic-registration-form {
+  max-width: 650px;
+  margin: 35px auto 0;
+  padding: 30px;
+  background: #f5f7fa;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mechanic-registration-form input,
+.mechanic-registration-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background: white;
+  color: #202b3c;
+caret-color: #2456c5;
+}
+
+.mechanic-registration-form textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.mechanic-registration-form input:focus,
+.mechanic-registration-form textarea:focus {
+  outline: 2px solid #2456c5;
+  border-color: #2456c5;
+}
+
+.mechanic-registration-form p {
+  color: #657184;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mechanic-registration-form button {
+  padding: 14px;
+  background: #2456c5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mechanic-registration-form button:hover {
+  background: #17439e;
+}
+
+.mechanic-registration-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (max-width: 650px) {
+  .mechanic-registration-section {
+    padding: 45px 5%;
+  }
+
+  .mechanic-registration-form {
+    padding: 20px;
+  }
+}
+.vehicle-selection {
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+}
+
+.vehicle-selection h3 {
+  margin: 0 0 14px;
+  color: #202b3c;
+}
+
+.vehicle-selection label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 16px 6px 0;
+  color: #202b3c;
+  cursor: pointer;
+}
+
+.vehicle-selection input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: #2456c5;
+}
+/* Vehicle dropdown styling */
+.mechanic-registration-form select,
+.location-section select,
+.vehicle-select {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background: white;
+  color: #202b3c;
+  cursor: pointer;
+}
+
+.mechanic-registration-form select:focus,
+.location-section select:focus,
+.vehicle-select:focus {
+  outline: 2px solid #2456c5;
+  border-color: #2456c5;
+}
+
+/* Keep map corners neat */
+.map-section .leaflet-container {
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+/* Better spacing for vehicle options */
+.vehicle-selection {
+  line-height: 1.8;
+}
+
+.vehicle-selection label {
+  font-size: 14px;
+}
+
+/* Prevent long garage details from overflowing */
+.mechanic-card {
+  min-width: 0;
+}
+
+.mechanic-card-info {
+  min-width: 0;
+}
+
+.mechanic-card-info p {
+  overflow-wrap: anywhere;
+}
+.search-controls {
+  width: 90%;
+  max-width: 700px;
+  margin: 25px auto;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.search-controls h3 {
+  margin-bottom: 10px;
+}
+
+.radius-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.radius-btn {
+  padding: 10px 20px;
+  border: 1px solid #2456c5;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #2456c5;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.radius-btn.active {
+  background: #2456c5;
+  color: #ffffff;
+}
+
+.radius-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.traveller-vehicle-selection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px auto;
+}
+
+.traveller-vehicle-selection select {
+  padding: 10px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+}
